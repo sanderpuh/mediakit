@@ -1,6 +1,6 @@
 {
   "competition": "ddr-whoop-league",
-  "generatedAt": "2026-12-12T20:41:27.887Z",
+  "generatedAt": "2026-12-14T13:12:58.235Z",
   "source": "https://fpvscores.com/competitions/ddr-whoop-league",
   "events": [
     {
@@ -257,7 +257,7 @@
       "uid": "mSxxyVObbO",
       "title": "Turbo Takeoff – Whoop League 26/27 Gymzaal Kanunnik Faberstraat",
       "date": "2026-12-12",
-      "upcoming": true,
+      "upcoming": false,
       "url": "https://fpvscores.com/events/mSxxyVObbO/ranking",
       "ok": true,
       "pilots": [
