@@ -255,12 +255,12 @@ section{padding:76px 0}
 }
 .chip:not(.active)::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--ink)}
 .chip:focus-visible{outline:2px solid var(--ink);outline-offset:-5px}
-.season-note{font-size:14px;color:var(--muted2);margin-bottom:16px}
-.log-table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;background:var(--card);border:2px solid var(--ink);border-radius:0 0 14px 14px;overflow:hidden;box-shadow:6px 6px 0 rgba(35,16,0,.25)}
+.log-table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;background:var(--card);border:2px solid var(--ink);border-radius:0 14px 14px 14px;overflow:hidden;box-shadow:6px 6px 0 rgba(35,16,0,.25)}
 .log-table th{
   font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2);
   text-align:left;padding:14px 18px;border-bottom:3px solid var(--ink);background:var(--card2);
 }
+.log-table th:last-child{border-top-right-radius:12px}
 .log-table th:nth-child(1){width:22%}
 .log-table th:nth-child(2){width:58%}
 .log-table th:nth-child(3){width:20%}
@@ -564,7 +564,6 @@ footer .edit-note{margin-top:10px;font-size:12.5px;color:#8f7a5f}
       <h2>Race <em>Log</em></h2>
       <p class="sec-sub">Podium finishes and TQ badges only. Pick a season:</p>
     </div>
-    <p class="season-note" id="season-note"></p>
     <div class="chips" id="year-chips" role="group" aria-label="Race log years"></div>
     <table class="log-table">
       <thead>
@@ -677,7 +676,6 @@ footer .edit-note{margin-top:10px;font-size:12.5px;color:#8f7a5f}
   var years = Object.keys(byYear).sort().reverse();
 
   var chipsBox = document.getElementById("year-chips");
-  var note = document.getElementById("season-note");
   var tbody = document.getElementById("log-body");
 
   function render(year){
@@ -700,14 +698,6 @@ footer .edit-note{margin-top:10px;font-size:12.5px;color:#8f7a5f}
              '<td class="ev">' + r.event + '<span class="flag">' + (r.country || "") + "</span></td>" +
              '<td><span class="res-wrap">' + (badges || '&mdash;') + "</span></td></tr>";
     }).join("");
-
-    var podiums = shown.filter(function(r){ return r.result && r.result <= 3; }).length;
-    var wins = shown.filter(function(r){ return r.result === 1; }).length;
-    var tqs = shown.filter(function(r){ return r.tq; }).length;
-    note.textContent = year + " - " + shown.length + " result" + (shown.length === 1 ? "" : "s") +
-      " shown · " + podiums + " podium" + (podiums === 1 ? "" : "s") +
-      (wins ? " · " + wins + " win" + (wins === 1 ? "" : "s") : "") +
-      (tqs ? " · " + tqs + " TQ" : "");
 
     document.querySelectorAll("#year-chips .chip").forEach(function(c){
       c.classList.toggle("active", c.dataset.year === year);
